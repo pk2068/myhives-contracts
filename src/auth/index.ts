@@ -1,13 +1,29 @@
 export {
   AuthUserSchema,
-  UserRoleSchema,
+  GetMeResponseSchema,
+  LoginRequestSchema,
+  LoginResponseSchema,
+  LogoutResponseSchema,
+  OAuthExchangeResponseSchema,
+  RefreshTokenResponseSchema,
   RegisterRequestSchema,
   RegisterResponseSchema,
+  UpdateMeRequestSchema,
+  UpdateMeResponseSchema,
+  UserRoleSchema,
 } from "./auth.schemas.js";
 
 export type {
   AuthUser,
-  UserRole,
+  GetMeResponse,
+  LoginRequest,
+  LoginResponse,
+  LogoutResponse,
+  OAuthExchangeResponse,
+  RefreshTokenResponse,
   RegisterRequest,
   RegisterResponse,
+  UpdateMeRequest,
+  UpdateMeResponse,
+  UserRole,
 } from "./auth.types.js";
