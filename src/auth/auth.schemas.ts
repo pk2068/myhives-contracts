@@ -12,7 +12,7 @@ export const AuthUserSchema = z.object({
 export const RegisterRequestSchema = z.object({
   username: z.string().trim().min(1),
   email: z.email(),
-  password: z.string().min(8),
+  password: z.string().min(6),
 });
 
 export const RegisterResponseSchema = z.object({
@@ -23,7 +23,7 @@ export const RegisterResponseSchema = z.object({
 
 export const LoginRequestSchema = z.object({
   email: z.email(),
-  password: z.string().min(8),
+  password: z.string().min(1),
 });
 
 export const LoginResponseSchema = z.object({
@@ -68,7 +68,7 @@ export const GetMeResponseSchema = z.object({
 export const UpdateMeRequestSchema = z.object({
   username: z.string().trim().min(1).optional(),
   email: z.email().optional(),
-  password: z.string().min(8).optional(),
+  password: z.string().min(6).optional(),
 });
 
 export const UpdateMeResponseSchema = z.object({
