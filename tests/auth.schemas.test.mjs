@@ -42,6 +42,14 @@ test("AuthUserSchema validates the public user structure", () => {
     }).success,
     false,
   );
+
+  assert.equal(
+  AuthUserSchema.safeParse({
+    ...validUser,
+    password_hash: "must-not-leak",
+  }).success,
+  false,
+);
 });
 
 test("RegisterRequestSchema validates registration input", () => {
@@ -204,5 +212,35 @@ test("UpdateMeResponseSchema validates update response", () => {
       user: validUser,
     }).success,
     true,
+  );
+});
+
+test("Auth schemas reject unknown properties", () => {
+  assert.equal(
+    RegisterRequestSchema.safeParse({
+      username: "beekeeper",
+      email: "beekeeper@example.com",
+      password: "secret123",
+      isAdmin: true,
+    }).success,
+    false,
+  );
+
+  assert.equal(
+    LoginRequestSchema.safeParse({
+      email: "beekeeper@example.com",
+      password: "secret123",
+      extra: "unexpected",
+    }).success,
+    false,
+  );
+
+  assert.equal(
+    GetMeResponseSchema.safeParse({
+      success: true,
+      user: validUser,
+      accessToken: "unexpected-token",
+    }).success,
+    false,
   );
 });
