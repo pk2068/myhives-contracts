@@ -17,7 +17,8 @@
   "sideEffects": false,
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "type-check": "tsc --noEmit -p tsconfig.json"
+    "type-check": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && node --test"
   },
   "dependencies": {
     "zod": "^4.6.7"
